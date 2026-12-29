@@ -6,14 +6,14 @@ import Hero from '../components/Hero'
 import Skills from '../components/Skills'
 
 const HomePage = () => (
-  <>
+  <main>
     <Hero />
     <About />
     <Skills />
     <BeyondCode />
     <Contact />
     <Footer />
-  </>
+  </main>
 )
 
 export default HomePage
