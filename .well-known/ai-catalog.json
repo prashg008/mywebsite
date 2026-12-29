@@ -1,0 +1,27 @@
+{
+  "specVersion": "0.9",
+  "host": { "displayName": "Prashanth G", "identifier": "https://prashanth.sh/" },
+  "entries": [
+    {
+      "identifier": "urn:air:prashanth.sh:public-profile:api",
+      "displayName": "Public profile API",
+      "type": "application/json",
+      "url": "https://prashanth.sh/api/openapi.json",
+      "representativeQueries": [
+        "What technologies does Prashanth G work with?",
+        "How can I contact Prashanth G?",
+        "Where is Prashanth G based?"
+      ]
+    },
+    {
+      "identifier": "urn:air:prashanth.sh:read-profile:skill",
+      "displayName": "Read the public profile",
+      "type": "text/markdown",
+      "url": "https://prashanth.sh/.well-known/agent-skills/read-prashanth/SKILL.md",
+      "representativeQueries": [
+        "Find Prashanth G's background and skills",
+        "Find the public contact details for Prashanth G"
+      ]
+    }
+  ]
+}
