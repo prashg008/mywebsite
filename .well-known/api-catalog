@@ -1,0 +1,9 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://prashanth.sh/api/profile.json",
+      "service-desc": [{ "href": "https://prashanth.sh/api/openapi.json", "type": "application/json" }],
+      "service-doc": [{ "href": "https://prashanth.sh/api/README.md", "type": "text/markdown" }]
+    }
+  ]
+}

@@ -7,6 +7,7 @@
 - [Website overview](https://prashanth.sh/about.md): Background, skills, interests, and contact details.
 - [Home](https://prashanth.sh/): Personal website and portfolio.
 - [Profile reading skill](https://prashanth.sh/.well-known/agent-skills/read-prashanth/SKILL.md): Instructions for finding and citing the public profile.
+- [Public profile API](https://prashanth.sh/api/README.md): Read-only JSON profile and OpenAPI description.
 
 ## Profiles
 

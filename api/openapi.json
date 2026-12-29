@@ -1,0 +1,45 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Prashanth G public profile API",
+    "version": "1.0.0",
+    "description": "Read-only public profile and contact information."
+  },
+  "servers": [{ "url": "https://prashanth.sh" }],
+  "paths": {
+    "/api/profile.json": {
+      "get": {
+        "operationId": "getProfile",
+        "summary": "Read the public profile",
+        "responses": {
+          "200": {
+            "description": "Public profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["name", "location", "roles", "skills", "contact", "source"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "location": { "type": "string" },
+                    "roles": { "type": "array", "items": { "type": "string" } },
+                    "skills": { "type": "array", "items": { "type": "string" } },
+                    "contact": {
+                      "type": "object",
+                      "properties": {
+                        "email": { "type": "string", "format": "email" },
+                        "github": { "type": "string", "format": "uri" },
+                        "linkedin": { "type": "string", "format": "uri" }
+                      }
+                    },
+                    "source": { "type": "string", "format": "uri" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

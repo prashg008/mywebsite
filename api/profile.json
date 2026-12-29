@@ -1,0 +1,12 @@
+{
+  "name": "Prashanth G",
+  "location": "Bangalore",
+  "roles": ["Full Stack Developer", "Cloud Solutions Architect"],
+  "skills": ["Python", "Go", "JavaScript", "React", "Django", "Docker", "Node.js", "PostgreSQL"],
+  "contact": {
+    "email": "prashanthg008@gmail.com",
+    "github": "https://github.com/prashg008",
+    "linkedin": "https://www.linkedin.com/in/prashanthg008/"
+  },
+  "source": "https://prashanth.sh/about.md"
+}
