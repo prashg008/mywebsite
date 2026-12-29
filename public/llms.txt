@@ -1,0 +1,13 @@
+# Prashanth G
+
+> Personal website of Prashanth G, a full stack developer and cloud solutions architect based in Bangalore.
+
+## About
+
+- [Website overview](https://prashanth.sh/about.md): Background, skills, interests, and contact details.
+- [Home](https://prashanth.sh/): Personal website and portfolio.
+
+## Profiles
+
+- [GitHub](https://github.com/prashg008)
+- [LinkedIn](https://www.linkedin.com/in/prashanthg008/)
