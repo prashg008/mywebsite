@@ -1,7 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
+import { registerProfileTool } from './webmcp'
 import './index.css'
+
+registerProfileTool()
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) registerProfileTool()
+})
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
