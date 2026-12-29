@@ -1,0 +1,1 @@
+{"$schema":"https://schemas.agentskills.io/discovery/0.2.0/schema.json","skills":[{"name":"read-prashanth","description":"Find Prashanth G’s publicly listed skills, background, and contact details.","type":"skill-md","url":"/.well-known/agent-skills/read-prashanth/SKILL.md","digest":"sha256:3690e88715c06979b701f5a48b3d30784e5d121d0a9533ad93d25433445aa222"}]}
