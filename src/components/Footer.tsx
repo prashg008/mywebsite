@@ -21,6 +21,7 @@ const Footer = () => {
         <p className="footer-text" style={{ marginTop: '4px' }}>
           © 2026 Prashanth G
         </p>
+        <p className="footer-text"><a href="/api/">API documentation</a></p>
       </div>
     </footer>
   )

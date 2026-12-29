@@ -1,5 +1,9 @@
 User-agent: *
 Disallow:
 Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Usage: train-ai=n, search=y, ai-use=y
+
+User-agent: __usage_ai-training
+Disallow: /
 
 Sitemap: https://prashanth.sh/sitemap.xml
