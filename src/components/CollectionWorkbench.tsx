@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react'
 
+import { ActivitySkeleton } from './LoadingSkeleton'
+
 type Entry = { id: string; name: string; description: string } & ({ content: ReactNode; load?: never } | { content?: never; load: () => Promise<{ default: ComponentType }> })
 
 function Activity({ entry }: { entry: Entry }) {
@@ -16,7 +18,7 @@ function Activity({ entry }: { entry: Entry }) {
   if (!entry.load) return entry.content
   if (failed) return <div role="alert"><p>This activity could not load. Check your connection and try again.</p><button className="btn btn-brand" onClick={() => { setFailed(false); setAttempt(n => n + 1) }}>Retry loading</button></div>
   const Loaded = component
-  return Loaded ? <Loaded /> : <p role="status">Loading {entry.name}…</p>
+  return Loaded ? <Loaded /> : <ActivitySkeleton name={entry.name} />
 }
 export default function CollectionWorkbench({ label, entries }: { label: string; entries: Entry[] }) {
   const [selected, setSelected] = useState(entries[0].id)

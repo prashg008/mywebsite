@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
+import PageSkeleton from './components/LoadingSkeleton'
 import { useCoffeeSpell } from './hooks/useCoffeeSpell'
 import { useKonamiWithDismiss } from './hooks/useKonami'
 import { useTabTitle } from './hooks/useTabTitle'
@@ -100,6 +101,7 @@ function triggerCoffeeRain() {
 }
 
 function AppInner() {
+  const { pathname } = useLocation()
   const [konamiActive, dismissKonami] = useKonamiWithDismiss()
   useTabTitle()
   useCoffeeSpell(useCallback(triggerCoffeeRain, []))
@@ -108,13 +110,13 @@ function AppInner() {
     <>
       {konamiActive && <KonamiOverlay onDismiss={dismissKonami} />}
       <Nav />
-      <Suspense fallback={<main className="container" role="status">Loading page…</main>}>
+      <Suspense fallback={<PageSkeleton pathname={pathname} />}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/games" element={<GamesPage />} />
         <Route path="/jokes" element={<JokesPage />} />
-        <Route path="/tools" element={<Suspense fallback={<main className="container">Loading tools…</main>}><ToolsPage /></Suspense>} />
+        <Route path="/tools" element={<ToolsPage />} />
       </Routes>
       </Suspense>
     </>

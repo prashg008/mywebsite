@@ -1526,3 +1526,29 @@ section[id] {
   .workspace-page .collection-stage { padding: 12px; }
   .workspace-page .collection-stage :is(.quirky-title, .joke-title) { font-size: 1.5rem; }
 }
+
+/* Layout-matched loading placeholders, with screen-reader-only status. */
+.skeleton-block { border-radius: 5px; background: var(--border-card); animation: skeleton-pulse 1.8s ease-in-out infinite; }
+.skeleton-title { width: min(240px, 65%); height: 30px; margin-bottom: 12px; }
+.skeleton-description { width: min(540px, 85%); height: 14px; margin-bottom: 16px; }
+.skeleton-page-description { width: min(420px, 80%); height: 14px; margin: 10px 0 16px; }
+.skeleton-breadcrumb { width: 145px; height: 12px; margin-top: 8px; }
+.skeleton-kicker { width: 65px; height: 10px; margin-bottom: 12px; }
+.skeleton-button { width: 112px; height: 44px; }
+.skeleton-current { width: min(160px, 35%); height: 14px; }
+.skeleton-workspace-bar { margin-bottom: 12px; }
+.skeleton-workspace { border: 1px solid var(--border-card); border-radius: 12px; background: var(--bg-card); min-height: max(460px, 62dvh); padding: 20px; }
+.skeleton-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+.skeleton-editor-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.skeleton-editor-panels > .skeleton-block { height: max(460px, 62dvh); border-radius: 8px; }
+.skeleton-activity-board { width: min(100%, 520px); aspect-ratio: 8 / 5; margin-top: 24px; border-radius: 8px; }
+.activity-skeleton { margin-top: 14px; }
+.skeleton-directory-entry { padding: 36px; }
+.skeleton-directory-entry + .skeleton-directory-entry { border-top: 1px solid var(--border-card); }
+@keyframes skeleton-pulse { 0%, 100% { opacity: .45; } 50% { opacity: .85; } }
+@media (max-width: 950px) {
+  .skeleton-editor-panels { grid-template-columns: minmax(0, 1fr); }
+  .skeleton-editor-panels > .skeleton-block { height: 55dvh; min-height: 320px; }
+}
+@media (max-width: 480px) { .skeleton-workspace { padding: 12px; } .skeleton-directory-entry { padding: 24px; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-block { animation: none; opacity: .65; } }
