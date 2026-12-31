@@ -1,15 +1,15 @@
-import { useCallback } from 'react'
+import { lazy, Suspense, useCallback } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Nav from './components/Nav'
 import { useCoffeeSpell } from './hooks/useCoffeeSpell'
 import { useKonamiWithDismiss } from './hooks/useKonami'
 import { useTabTitle } from './hooks/useTabTitle'
 import { ThemeProvider } from './context/ThemeContext'
-import ExplorePage from './pages/ExplorePage'
-import GamesPage from './pages/GamesPage'
+const ExplorePage = lazy(() => import('./pages/ExplorePage'))
+const GamesPage = lazy(() => import('./pages/GamesPage'))
 import HomePage from './pages/HomePage'
-import JokesPage from './pages/JokesPage'
-import ToolsPage from './pages/ToolsPage'
+const JokesPage = lazy(() => import('./pages/JokesPage'))
+const ToolsPage = lazy(() => import('./pages/ToolsPage'))
 
 function KonamiOverlay({ onDismiss }: { onDismiss: () => void }) {
   return (
@@ -108,13 +108,15 @@ function AppInner() {
     <>
       {konamiActive && <KonamiOverlay onDismiss={dismissKonami} />}
       <Nav />
+      <Suspense fallback={<main className="container" role="status">Loading page…</main>}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/games" element={<GamesPage />} />
         <Route path="/jokes" element={<JokesPage />} />
-        <Route path="/tools" element={<ToolsPage />} />
+        <Route path="/tools" element={<Suspense fallback={<main className="container">Loading tools…</main>}><ToolsPage /></Suspense>} />
       </Routes>
+      </Suspense>
     </>
   )
 }

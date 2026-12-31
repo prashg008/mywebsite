@@ -83,7 +83,7 @@ const Skills = () => {
           <motion.div variants={item} className="skill-chips">
             {techStack.map((s) => (
               <motion.div key={s.name} className="skill-chip" whileHover={{ scale: 1.04 }}>
-                <span className="skill-chip-icon">{s.icon}</span>
+                <span className="skill-chip-icon" aria-hidden="true">{s.icon}</span>
                 <span>{s.name}</span>
               </motion.div>
             ))}

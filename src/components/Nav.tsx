@@ -11,13 +11,14 @@ const Nav = () => {
 
   const scrollTo = (id: string) => {
     setMenuOpen(false)
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
     if (location.pathname !== '/') {
       navigate('/')
       setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+        document.getElementById(id)?.scrollIntoView({ behavior })
       }, 150)
     } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById(id)?.scrollIntoView({ behavior })
     }
   }
 
@@ -43,7 +44,10 @@ const Nav = () => {
       </Link>
 
       <div className="nav-right">
-        <div className={`nav-links-group${menuOpen ? ' open' : ''}`}>
+        <button className="nav-hamburger" onClick={() => setMenuOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="site-menu">
+          {menuOpen ? '✕' : '☰'}
+        </button>
+        <div id="site-menu" className={`nav-links-group${menuOpen ? ' open' : ''}`}>
           <button className="nav-link" onClick={() => scrollTo('about')}>
             About
           </button>
@@ -64,9 +68,6 @@ const Nav = () => {
           aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
         >
           {theme === 'light' ? '🌙' : '☀️'}
-        </button>
-        <button className="nav-hamburger" onClick={() => setMenuOpen((o) => !o)} aria-label="Toggle menu">
-          {menuOpen ? '✕' : '☰'}
         </button>
       </div>
     </nav>

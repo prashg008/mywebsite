@@ -1,3 +1,4 @@
+import CollectionWorkbench from './CollectionWorkbench'
 import { useMemo, useState } from 'react'
 
 const COMMIT_TYPES = ['fix', 'feat', 'chore', 'refactor', 'docs', 'perf', 'test', 'build', 'revert', 'style']
@@ -290,26 +291,11 @@ const JokesLab = () => {
   const firstCommit = useMemo(() => generateCommitJoke(), [])
 
   return (
-    <div className="jokes-grid">
-      <JokeCard
-        title="Commit Message Generator"
-        subtitle="For commits that are accurate enough and funny enough."
-        initialValue={firstCommit}
-        onGenerate={generateCommitJoke}
-      />
-      <JokeCard
-        title="Bug Excuse Spinner"
-        subtitle="Use only for team entertainment, never for incident reports."
-        initialValue={generateExcuse()}
-        onGenerate={generateExcuse}
-      />
-      <JokeCard
-        title="Standup One-Liner"
-        subtitle="Morning updates with a little bit of controlled chaos."
-        initialValue={generateStandup()}
-        onGenerate={generateStandup}
-      />
-    </div>
+    <CollectionWorkbench label="Jokes" entries={[
+      { id: 'commit', name: 'Commit Messages', description: 'Generate a message for your next questionable commit.', content: <JokeCard title="Commit Message Generator" subtitle="For commits that are accurate enough and funny enough." initialValue={firstCommit} onGenerate={generateCommitJoke} /> },
+      { id: 'excuse', name: 'Bug Excuses', description: 'An excuse for every bug. For entertainment only.', content: <JokeCard title="Bug Excuse Spinner" subtitle="Use only for team entertainment, never for incident reports." initialValue={generateExcuse()} onGenerate={generateExcuse} /> },
+      { id: 'standup', name: 'Standup One-Liners', description: 'Give your morning update a little personality.', content: <JokeCard title="Standup One-Liner" subtitle="Morning updates with a little bit of controlled chaos." initialValue={generateStandup()} onGenerate={generateStandup} /> },
+    ]} />
   )
 }
 

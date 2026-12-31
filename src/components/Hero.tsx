@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { TypeAnimation } from 'react-type-animation'
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'
 
@@ -42,6 +42,7 @@ const item = {
 }
 
 const Hero = () => {
+  const reduceMotion = useReducedMotion()
   const obsession = useMemo(() => obsessions[Math.floor(Math.random() * obsessions.length)], [])
   const greeting = useMemo(() => getTimeGreeting(), [])
   const [statusIdx, setStatusIdx] = useState<number | null>(null)
@@ -58,17 +59,17 @@ const Hero = () => {
             {greeting}
           </motion.span>
 
-          <motion.div variants={item} className="hero-avatar-wrap" onClick={handleAvatarClick} title="Click me">
+          <motion.button type="button" variants={item} className="hero-avatar-wrap" onClick={handleAvatarClick} aria-label="Show a playful status">
             <img
               src="https://avatars.githubusercontent.com/u/38402683?v=4"
               alt="Prashanth G"
               className="hero-avatar"
               style={{ margin: 0 }}
             />
-          </motion.div>
+          </motion.button>
 
           {statusIdx !== null && (
-            <span key={statusIdx} className="avatar-status">
+            <span key={statusIdx} className="avatar-status" role="status">
               {statuses[statusIdx]}
             </span>
           )}
@@ -82,7 +83,7 @@ const Hero = () => {
           </motion.h1>
 
           <motion.div variants={item} className="hero-role">
-            <TypeAnimation
+            {reduceMotion ? 'Full Stack Developer' : <TypeAnimation
               sequence={[
                 'Full Stack Developer',
                 2000,
@@ -96,7 +97,7 @@ const Hero = () => {
               wrapper="span"
               speed={50}
               repeat={Infinity}
-            />
+            />}
           </motion.div>
 
           <motion.span variants={item} className="hero-obsession-pill">

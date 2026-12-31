@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'
 
 const container = {
@@ -12,12 +11,10 @@ const item = {
 }
 
 const Contact = () => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
-
   return (
     <section className="section-primary" id="contact">
       <div className="container">
-        <motion.div ref={ref} variants={container} initial="hidden" animate={inView ? 'visible' : 'hidden'}>
+        <motion.div variants={container} initial={false} animate="visible">
           <motion.div variants={item} className="section-header">
             <p className="section-overline">Contact</p>
             <h2 className="section-title">Let's work together</h2>

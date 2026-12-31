@@ -2,15 +2,15 @@ import { Link } from 'react-router-dom'
 import DevToolsWorkbench from '../components/DevToolsWorkbench'
 
 const ToolsPage = () => (
-  <div className="explore-page">
+  <main className="explore-page tools-page workspace-page">
     <div className="explore-header section-alternate">
-      <div className="container">
+      <div className="container workspace-page-container">
         <p className="section-overline" style={{ color: 'var(--text-secondary-on-alt)' }}>
           Utilities
         </p>
         <h1 className="explore-title">Dev Tools</h1>
         <p className="explore-sub">Practical tools you actually end up using every week.</p>
-        <div className="page-crumbs" aria-label="Breadcrumb">
+        <nav className="page-crumbs" aria-label="Breadcrumb">
           <Link to="/" className="page-crumb-link">
             Home
           </Link>
@@ -20,16 +20,16 @@ const ToolsPage = () => (
           </Link>
           <span className="page-crumb-sep">/</span>
           <span className="page-crumb-current">Tools</span>
-        </div>
+        </nav>
       </div>
     </div>
 
     <div className="explore-worlds section-primary">
-      <div className="container">
+      <div className="container workspace-page-container">
         <DevToolsWorkbench />
       </div>
     </div>
-  </div>
+  </main>
 )
 
 export default ToolsPage
